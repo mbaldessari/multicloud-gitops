@@ -11,3 +11,7 @@ main:
   multiSourceConfig:
     enabled: true
     clusterGroupChartVersion: "0.9.*"
+
+clusterGroup:
+  imperative:
+    image: quay.io/rhn_support_mbaldess/imperative-container:v3-rebase-attempt
