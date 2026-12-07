@@ -50,8 +50,11 @@ clusterGroup:
       name: acm
       namespace: open-cluster-management
       argoProject: hub
-      chart: acm
-      chartVersion: 0.2.*
+      #chart: acm
+      #chartVersion: 0.2.*
+      path: "."
+      chartVersion: sharedvaluefile-final-fix
+      repoURL: https://github.com/mbaldessari/acm-chart      
       # BYOC importedClusters list lives here (not in values-hub body)
       extraValueFiles:
         - '/overrides/values-imported-clusters.yaml'
