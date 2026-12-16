@@ -23,8 +23,11 @@ clusterGroup:
       name: openshift-external-secrets
       namespace: external-secrets
       argoProject: eso
-      chart: openshift-external-secrets
-      chartVersion: 0.0.*
+      #chart: openshift-external-secrets
+      #chartVersion: 0.0.*
+      path: "."
+      chartVersion: v3
+      repoURL: https://github.com/mbaldessari/openshift-external-secrets-chart
     config-demo:
       name: config-demo
       namespace: config-demo
