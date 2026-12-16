@@ -2,6 +2,8 @@
 global:
   pattern: multicloud-gitops
   singleArgoCD: true
+  secretStore:
+    backend: vault
   options:
     useCSV: false
     syncPolicy: Automatic
