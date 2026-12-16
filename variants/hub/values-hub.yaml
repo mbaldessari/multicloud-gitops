@@ -3,7 +3,6 @@ clusterGroup:
   # Namespace is a dictionary for easier overriding (lists are supported as well)
   namespaces:
     open-cluster-management:
-    vault:
     external-secrets-operator:
       operatorGroup: true
       targetNamespaces: []
@@ -27,6 +26,7 @@ clusterGroup:
   # Explicitly mention the cluster-state based overrides we plan to use for this pattern.
   # We can use self-referential variables because the chart calls the tpl function with these variables defined
   sharedValueFiles:
+    - '/overrides/secret-backends/{{ $.Values.global.secretStore.backend }}.yaml'
     - '/overrides/values-{{ $.Values.global.clusterPlatform }}.yaml'
     - '/overrides/values-{{ $.Values.global.clusterVersion }}-{{ $.Values.clusterGroup.name }}.yaml'
   # sharedValueFiles is a flexible mechanism that will add the listed valuefiles to every app defined in the
@@ -67,12 +67,6 @@ clusterGroup:
           jqPathExpressions:
             - .metadata.labels | with_entries(select(.key != "clusterGroup"))
             - .spec.managedClusterClientConfigs
-    vault:
-      name: vault
-      namespace: vault
-      argoProject: hub
-      chart: hashicorp-vault
-      chartVersion: 0.1.*
     openshift-external-secrets:
       name: openshift-external-secrets
       namespace: external-secrets
